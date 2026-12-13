@@ -14,9 +14,13 @@ class Updater
 
     public function requestJson(string $url): ?string
     {
+        $headers = "Content-type: application/json\r\nUser-Agent: mytinytodo\r\n";
+        if (defined('MTT_GITHUB_TOKEN') && MTT_GITHUB_TOKEN !== '') {
+            $headers .= "Authorization: Bearer " . MTT_GITHUB_TOKEN . "\r\n";
+        }
         $options = array(
             'http' => array(
-                'header'  => "Content-type: application/json\r\nUser-Agent: mytinytodo\r\n"
+                'header'  => $headers
             )
         );
         $context  = stream_context_create($options);
