@@ -91,6 +91,8 @@ class Database_Mysql extends Database_Abstract
                 PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
             ]);
         }
+        // myTinyTodo queries use GROUP BY todo.id with non-aggregated columns; disable ONLY_FULL_GROUP_BY for this session
+        $this->dbh->exec("SET SESSION sql_mode = REPLACE(@@sql_mode, 'ONLY_FULL_GROUP_BY', '')");
     }
 
 
